@@ -114,9 +114,16 @@ python scripts/validate_data.py
 
 ---
 
-## Companion Portfolio Project
+## Companion Portfolio Projects
 
-This repository pairs directly with [`power-platform-data-quality-governance`](https://github.com/nissar6878/power-platform-data-quality-governance) — together they demonstrate **end-to-end Microsoft data engineering, governance, SQL warehousing, and executive BI delivery**.
+- **[sql-corporate-analytics-playbook](https://github.com/nissar6878/sql-corporate-analytics-playbook)** — Focused T-SQL playbook (cohorts, RFM, AP fraud detection, SCD Type 2, query tuning)
+- **[power-platform-data-quality-governance](https://github.com/nissar6878/power-platform-data-quality-governance)** — Automated data validation & governance pipeline
+
+## Author
+
+**Nissar F** — Senior BI Developer  
+- GitHub: [@nissar6878](https://github.com/nissar6878)
+- Resume: [nissar6878/Resume](https://github.com/nissar6878/Resume)
 
 ## License
 Distributed under the [MIT License](LICENSE).
