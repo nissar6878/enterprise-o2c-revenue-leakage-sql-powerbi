@@ -1,0 +1,104 @@
+// ============================================================================
+// 01_core_revenue_and_leakage.dax
+// Display Folders: 01. Revenue & Margin | 02. Revenue Leakage Governance
+// Table Placement: _Measures (disconnected measure container table)
+// ============================================================================
+
+// --- 01. Revenue & Margin ---
+
+Gross Revenue =
+SUM ( fact_orders[gross_amount_usd] )
+
+Net Revenue =
+SUM ( fact_orders[net_order_amount_usd] )
+
+Total Product Cost =
+SUM ( fact_orders[cost_amount_usd] )
+
+Gross Profit =
+[Net Revenue] - [Total Product Cost]
+
+Gross Margin % =
+DIVIDE ( [Gross Profit], [Net Revenue], 0 )
+
+Total Orders =
+DISTINCTCOUNT ( fact_orders[order_id] )
+
+Average Order Value =
+DIVIDE ( [Net Revenue], [Total Orders], 0 )
+
+Total Discount Given =
+SUM ( fact_orders[discount_amount_usd] )
+
+Average Discount % =
+DIVIDE ( [Total Discount Given], [Gross Revenue], 0 )
+
+// --- 02. Revenue Leakage Governance ---
+
+Excess Discount Leakage =
+SUM ( fact_orders[excess_discount_usd] )
+
+Unauthorized Discount Orders =
+CALCULATE (
+    DISTINCTCOUNT ( fact_orders[order_id] ),
+    fact_orders[is_unauthorized_disc] = 1
+)
+
+Unauthorized Discount Rate % =
+DIVIDE ( [Unauthorized Discount Orders], [Total Orders], 0 )
+
+Billing Undercharge Leakage =
+CALCULATE (
+    SUM ( fact_invoices[billing_undercharge_usd] ),
+    fact_invoices[is_duplicate_flag] = 0
+)
+
+Unbilled Fulfilled Revenue =
+VAR InvoicedOrders =
+    CALCULATETABLE (
+        VALUES ( fact_invoices[order_id] ),
+        fact_invoices[is_duplicate_flag] = 0
+    )
+RETURN
+    CALCULATE (
+        SUM ( fact_orders[net_order_amount_usd] ),
+        fact_orders[order_status] = "Fulfilled",
+        NOT ( fact_orders[order_id] IN InvoicedOrders )
+    )
+
+Unbilled Order Count =
+VAR InvoicedOrders =
+    CALCULATETABLE (
+        VALUES ( fact_invoices[order_id] ),
+        fact_invoices[is_duplicate_flag] = 0
+    )
+RETURN
+    CALCULATE (
+        DISTINCTCOUNT ( fact_orders[order_id] ),
+        fact_orders[order_status] = "Fulfilled",
+        NOT ( fact_orders[order_id] IN InvoicedOrders )
+    )
+
+SLA Penalty Leakage =
+SUM ( fact_sla_events[sla_penalty_usd] )
+
+Total Direct Revenue Leakage =
+[Excess Discount Leakage]
+    + [Billing Undercharge Leakage]
+    + [Unbilled Fulfilled Revenue]
+    + [SLA Penalty Leakage]
+
+Revenue Leakage % of Gross =
+DIVIDE ( [Total Direct Revenue Leakage], [Gross Revenue], 0 )
+
+Duplicate Invoice Exposure =
+CALCULATE (
+    SUM ( fact_invoices[invoice_amount_usd] ),
+    fact_invoices[is_duplicate_flag] = 1
+)
+
+Duplicate Invoice Count =
+CALCULATE (
+    DISTINCTCOUNT ( fact_invoices[invoice_id] ),
+    fact_invoices[is_duplicate_flag] = 1
+)

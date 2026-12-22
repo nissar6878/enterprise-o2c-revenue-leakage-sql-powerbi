@@ -1,0 +1,8 @@
+region,full_name,is_active,user_email,role_name
+ALL,Aarav Mehta,1,cfo@northstar-enterprise.example,Executive_CFO
+ALL,Elena Rostova,1,vp.finance@northstar-enterprise.example,Executive_Finance
+North America,Marcus Chen,1,dir.na@northstar-enterprise.example,Regional_Director
+EMEA,Sofia Lindqvist,1,dir.emea@northstar-enterprise.example,Regional_Director
+APAC,Priya Nair,1,dir.apac@northstar-enterprise.example,Regional_Director
+LATAM,Carlos Mendez,1,dir.latam@northstar-enterprise.example,Regional_Director
+ALL,Nissar Analyst,1,analyst@northstar-enterprise.example,BI_Auditor

@@ -1,0 +1,111 @@
+// ============================================================================
+// 02_ar_aging_dso_and_sla.dax
+// Display Folders: 03. Accounts Receivable & Cash | 04. SLA & Fulfillment
+// ============================================================================
+
+// --- 03. Accounts Receivable & Cash ---
+
+Total Invoiced (Valid) =
+CALCULATE (
+    SUM ( fact_invoices[invoice_amount_usd] ),
+    fact_invoices[is_duplicate_flag] = 0
+)
+
+Total Cash Collected =
+SUM ( fact_payments[payment_amount_usd] )
+
+Collection Rate % =
+DIVIDE ( [Total Cash Collected], [Total Invoiced (Valid)], 0 )
+
+Total Open AR =
+CALCULATE (
+    SUM ( fact_invoices[outstanding_usd] ),
+    fact_invoices[is_duplicate_flag] = 0,
+    fact_invoices[outstanding_usd] > 0
+)
+
+AR Current (Not Due) =
+CALCULATE (
+    [Total Open AR],
+    fact_invoices[overdue_days] = 0
+)
+
+AR 1-30 Days =
+CALCULATE (
+    [Total Open AR],
+    fact_invoices[overdue_days] >= 1,
+    fact_invoices[overdue_days] <= 30
+)
+
+AR 31-60 Days =
+CALCULATE (
+    [Total Open AR],
+    fact_invoices[overdue_days] >= 31,
+    fact_invoices[overdue_days] <= 60
+)
+
+AR 61-90 Days =
+CALCULATE (
+    [Total Open AR],
+    fact_invoices[overdue_days] >= 61,
+    fact_invoices[overdue_days] <= 90
+)
+
+AR 90+ Days (Critical) =
+CALCULATE (
+    [Total Open AR],
+    fact_invoices[overdue_days] > 90
+)
+
+AR 90+ Share % =
+DIVIDE ( [AR 90+ Days (Critical)], [Total Open AR], 0 )
+
+Avg DSO (Days) =
+AVERAGE ( fact_payments[settlement_days] )
+
+Weighted DSO (Days) =
+DIVIDE (
+    SUMX (
+        fact_payments,
+        fact_payments[payment_amount_usd] * fact_payments[settlement_days]
+    ),
+    [Total Cash Collected],
+    0
+)
+
+Credit Limit Exposure % =
+DIVIDE (
+    [Total Open AR],
+    SUM ( dim_customer[credit_limit_usd] ),
+    0
+)
+
+// --- 04. SLA & Fulfillment ---
+
+Fulfilled Orders Count =
+CALCULATE (
+    COUNTROWS ( fact_sla_events ),
+    NOT ( ISBLANK ( fact_sla_events[actual_date] ) )
+)
+
+SLA Breach Count =
+CALCULATE (
+    COUNTROWS ( fact_sla_events ),
+    fact_sla_events[is_sla_breach] = 1
+)
+
+OTIF % =
+VAR OnTimeCount =
+    CALCULATE (
+        COUNTROWS ( fact_sla_events ),
+        NOT ( ISBLANK ( fact_sla_events[actual_date] ) ),
+        fact_sla_events[is_sla_breach] = 0
+    )
+RETURN
+    DIVIDE ( OnTimeCount, [Fulfilled Orders Count], 0 )
+
+Avg Delay Days (Breaches) =
+CALCULATE (
+    AVERAGE ( fact_sla_events[delay_days] ),
+    fact_sla_events[is_sla_breach] = 1
+)

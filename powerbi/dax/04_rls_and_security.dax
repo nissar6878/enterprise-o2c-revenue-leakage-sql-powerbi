@@ -1,0 +1,31 @@
+// ============================================================================
+// 04_rls_and_security.dax
+// Dynamic Row-Level Security (RLS) roles using USERPRINCIPALNAME()
+// Configure in Power BI Desktop -> Modeling -> Manage Roles
+// ============================================================================
+
+// Role 1: Regional_Access (Apply table filter on: dim_customer)
+// Allows Executives ('ALL') to see all regions while restricting
+// Regional Directors to their assigned geography automatically.
+
+VAR CurrentUser = LOWER ( USERPRINCIPALNAME () )
+VAR UserRegions =
+    CALCULATETABLE (
+        VALUES ( dim_security_access[region] ),
+        LOWER ( dim_security_access[user_email] ) = CurrentUser,
+        dim_security_access[is_active] = 1
+    )
+RETURN
+    CONTAINS ( UserRegions, dim_security_access[region], "ALL" )
+        || dim_customer[region] IN UserRegions
+
+// ----------------------------------------------------------------------------
+// Role 2: Sales_Rep_Self_Service (Apply table filter on: dim_sales_rep)
+// Optional restrictive role so reps only inspect their own orders & discounts:
+//
+//   dim_sales_rep[region] IN CALCULATETABLE (
+//       VALUES ( dim_security_access[region] ),
+//       LOWER ( dim_security_access[user_email] ) = LOWER ( USERPRINCIPALNAME () ),
+//       dim_security_access[is_active] = 1
+//   )
+// ----------------------------------------------------------------------------

@@ -1,0 +1,82 @@
+// ============================================================================
+// 03_time_intelligence_and_ux.dax
+// Display Folders: 05. Time Intelligence | 06. What-If & Executive UX
+// ============================================================================
+
+// --- 05. Time Intelligence (requires marked Date Table: dim_date) ---
+
+Net Revenue YTD =
+TOTALYTD ( [Net Revenue], dim_date[full_date] )
+
+Net Revenue PY =
+CALCULATE (
+    [Net Revenue],
+    SAMEPERIODLASTYEAR ( dim_date[full_date] )
+)
+
+Net Revenue YoY % =
+DIVIDE ( [Net Revenue] - [Net Revenue PY], [Net Revenue PY], 0 )
+
+Net Revenue PM =
+CALCULATE (
+    [Net Revenue],
+    PREVIOUSMONTH ( dim_date[full_date] )
+)
+
+Net Revenue MoM % =
+DIVIDE ( [Net Revenue] - [Net Revenue PM], [Net Revenue PM], 0 )
+
+Rolling 3M Leakage =
+CALCULATE (
+    [Total Direct Revenue Leakage],
+    DATESINPERIOD ( dim_date[full_date], MAX ( dim_date[full_date] ), -3, MONTH )
+)
+
+Quota Attainment % =
+DIVIDE ( [Net Revenue YTD], SUM ( dim_sales_rep[annual_quota_usd] ), 0 )
+
+// --- 06. What-If Discount Policy Simulation ---
+// Assumes Numeric Range Parameter table: 'Recovery Target %'[Value] (0% to 100%, step 5%)
+
+Projected Leakage Recovered =
+[Excess Discount Leakage]
+    * SELECTEDVALUE ( 'Recovery Target %'[Value], 0.50 )
+    + [Unbilled Fulfilled Revenue] * 0.90
+
+Projected Net Revenue Uplift =
+[Net Revenue] + [Projected Leakage Recovered]
+
+// --- Dynamic Visual Titles & Semantic Status Colors ---
+
+Executive Dynamic Title =
+VAR SelectedRegion =
+    SELECTEDVALUE ( dim_customer[region], "Global (All Regions)" )
+VAR LeakageTxt =
+    FORMAT ( [Total Direct Revenue Leakage], "$#,0,.0K" )
+RETURN
+    "Order-to-Cash Control Tower  |  " & SelectedRegion
+        & "  •  Direct Leakage: " & LeakageTxt
+
+Leakage Status Color =
+SWITCH (
+    TRUE (),
+    [Revenue Leakage % of Gross] >= 0.035, "#DC2626", // Critical Red
+    [Revenue Leakage % of Gross] >= 0.020, "#D97706", // Warning Amber
+    "#059669"                                         // Healthy Emerald
+)
+
+OTIF Status Color =
+SWITCH (
+    TRUE (),
+    [OTIF %] >= 0.92, "#059669",
+    [OTIF %] >= 0.85, "#D97706",
+    "#DC2626"
+)
+
+Leakage Status Badge =
+SWITCH (
+    TRUE (),
+    [Revenue Leakage % of Gross] >= 0.035, "CRITICAL — Immediate Action",
+    [Revenue Leakage % of Gross] >= 0.020, "ELEVATED — Monitor Policy",
+    "HEALTHY — Within Tolerance"
+)

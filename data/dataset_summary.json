@@ -1,0 +1,157 @@
+{
+    "as_of_date":  "2026-12-20",
+    "seed":  20261222,
+    "row_counts":  {
+                       "dim_customer":  60,
+                       "dim_product":  24,
+                       "dim_sales_rep":  16,
+                       "dim_security_access":  7,
+                       "fact_orders":  1200,
+                       "fact_invoices":  1176,
+                       "fact_payments":  847,
+                       "fact_sla_events":  1200
+                   },
+    "kpis":  {
+                 "gross_revenue_usd":  35092700,
+                 "net_revenue_usd":  32608942.15,
+                 "gross_margin_pct":  55.5,
+                 "total_invoiced_usd":  31526205.28,
+                 "total_collected_usd":  22033943.78,
+                 "collection_rate_pct":  69.9,
+                 "avg_dso_days":  54.8,
+                 "otif_pct":  85.3,
+                 "total_leakage_usd":  1234318.46,
+                 "leakage_pct_of_gross":  3.52,
+                 "excess_discount_usd":  381724.05,
+                 "billing_undercharge_usd":  76007.3,
+                 "unbilled_orders_usd":  679168.72,
+                 "sla_penalty_usd":  97418.39,
+                 "duplicate_invoice_exposure_usd":  367952.17,
+                 "anomaly_counts":  {
+                                        "unauthorized_discounts":  135,
+                                        "duplicate_invoices":  17,
+                                        "unbilled_orders":  28,
+                                        "sla_breaches":  174
+                                    }
+             },
+    "ar_aging_usd":  {
+                         "total_open_ar":  9492261.5,
+                         "current_0_days":  2910870.52,
+                         "days_1_30":  590593.75,
+                         "days_31_60":  313920.04,
+                         "days_61_90":  391749.52,
+                         "days_90_plus":  5285127.67
+                     },
+    "regional_breakdown":  [
+                               {
+                                   "region":  "North America",
+                                   "orders":  324,
+                                   "net_revenue_usd":  8634122.71,
+                                   "excess_disc_usd":  119803.63,
+                                   "sla_penalty_usd":  17489.16,
+                                   "otif_pct":  90.4,
+                                   "open_ar_usd":  2136083.52
+                               },
+                               {
+                                   "region":  "EMEA",
+                                   "orders":  297,
+                                   "net_revenue_usd":  8605148.87,
+                                   "excess_disc_usd":  103608.28,
+                                   "sla_penalty_usd":  18788.71,
+                                   "otif_pct":  89,
+                                   "open_ar_usd":  3328243.52
+                               },
+                               {
+                                   "region":  "APAC",
+                                   "orders":  291,
+                                   "net_revenue_usd":  7692462.56,
+                                   "excess_disc_usd":  97296.54,
+                                   "sla_penalty_usd":  27274.39,
+                                   "otif_pct":  82.6,
+                                   "open_ar_usd":  2106220.36
+                               },
+                               {
+                                   "region":  "LATAM",
+                                   "orders":  288,
+                                   "net_revenue_usd":  7677208.01,
+                                   "excess_disc_usd":  61015.6,
+                                   "sla_penalty_usd":  33866.13,
+                                   "otif_pct":  78.7,
+                                   "open_ar_usd":  1921714.1
+                               }
+                           ],
+    "monthly_2026":  [
+                         {
+                             "month":  "2026-01",
+                             "net_revenue_usd":  1227724.2,
+                             "excess_disc_usd":  21137.42,
+                             "orders":  46
+                         },
+                         {
+                             "month":  "2026-02",
+                             "net_revenue_usd":  1039811.76,
+                             "excess_disc_usd":  2202.73,
+                             "orders":  42
+                         },
+                         {
+                             "month":  "2026-03",
+                             "net_revenue_usd":  1248417.42,
+                             "excess_disc_usd":  20047.27,
+                             "orders":  44
+                         },
+                         {
+                             "month":  "2026-04",
+                             "net_revenue_usd":  1392844.77,
+                             "excess_disc_usd":  11370.88,
+                             "orders":  50
+                         },
+                         {
+                             "month":  "2026-05",
+                             "net_revenue_usd":  1253538.62,
+                             "excess_disc_usd":  16220.32,
+                             "orders":  51
+                         },
+                         {
+                             "month":  "2026-06",
+                             "net_revenue_usd":  1480161.97,
+                             "excess_disc_usd":  21329.37,
+                             "orders":  54
+                         },
+                         {
+                             "month":  "2026-07",
+                             "net_revenue_usd":  1032217.45,
+                             "excess_disc_usd":  6510.59,
+                             "orders":  38
+                         },
+                         {
+                             "month":  "2026-08",
+                             "net_revenue_usd":  1207154.52,
+                             "excess_disc_usd":  26714.12,
+                             "orders":  47
+                         },
+                         {
+                             "month":  "2026-09",
+                             "net_revenue_usd":  1535838.89,
+                             "excess_disc_usd":  5040.84,
+                             "orders":  61
+                         },
+                         {
+                             "month":  "2026-10",
+                             "net_revenue_usd":  1841667.49,
+                             "excess_disc_usd":  28227.63,
+                             "orders":  69
+                         },
+                         {
+                             "month":  "2026-11",
+                             "net_revenue_usd":  1673774.23,
+                             "excess_disc_usd":  10435.14,
+                             "orders":  67
+                         },
+                         {
+                             "month":  "2026-12",
+                             "net_revenue_usd":  772040.91,
+                             "excess_disc_usd":  11717.22,
+                             "orders":  28
+                         }
+                     ]
+}

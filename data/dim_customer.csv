@@ -1,0 +1,61 @@
+customer_id,customer_name,industry,customer_tier,region,country,payment_terms_days,credit_limit_usd,risk_segment,onboarding_date,scd_is_current
+CUST-001,Apex Financial,Manufacturing,Strategic,North America,United States,60,450000,Moderate,2022-03-11,1
+CUST-002,Vertex Systems,Manufacturing,Strategic,EMEA,United Kingdom,60,450000,Moderate,2022-03-10,1
+CUST-003,Summit Industries,Manufacturing,Strategic,APAC,Japan,60,450000,Moderate,2022-06-22,1
+CUST-004,Horizon Logistics,Healthcare,Strategic,LATAM,Colombia,60,450000,Moderate,2024-07-03,1
+CUST-005,Meridian Financial,Healthcare,Strategic,North America,United States,60,450000,Moderate,2022-11-24,1
+CUST-006,Cobalt Systems,Financial Services,Strategic,EMEA,United Kingdom,60,450000,Elevated,2021-07-03,1
+CUST-007,Stratos Industries,Healthcare,Strategic,APAC,India,60,450000,Moderate,2021-11-03,1
+CUST-008,Vanguard Logistics,Retail & CPG,Strategic,LATAM,Mexico,60,450000,Low,2024-03-08,1
+CUST-009,Kestrel Financial,Logistics & Supply,Strategic,North America,Canada,60,450000,Elevated,2024-07-06,1
+CUST-010,Atlas Systems,Healthcare,Strategic,EMEA,Netherlands,60,450000,Elevated,2021-08-08,1
+CUST-011,Solstice Industries,Retail & CPG,Strategic,APAC,Australia,60,450000,Low,2023-08-19,1
+CUST-012,Nexus Logistics,Financial Services,Strategic,LATAM,Colombia,60,450000,Moderate,2023-09-12,1
+CUST-013,Orion Financial,Technology,Strategic,North America,Canada,60,450000,Elevated,2023-10-25,1
+CUST-014,Vector Systems,Financial Services,Strategic,EMEA,Sweden,60,450000,Elevated,2024-08-06,1
+CUST-015,Helios Industries,Manufacturing,Strategic,APAC,India,60,450000,Elevated,2021-11-01,1
+CUST-016,Aurora Logistics,Healthcare,Strategic,LATAM,Colombia,60,450000,Moderate,2022-08-01,1
+CUST-017,Redwood Financial,Manufacturing,Strategic,North America,United States,60,450000,Moderate,2024-05-04,1
+CUST-018,Quantum Systems,Manufacturing,Strategic,EMEA,France,60,450000,Moderate,2023-03-19,1
+CUST-019,Pinnacle Industries,Logistics & Supply,Enterprise,APAC,India,45,250000,Low,2024-03-13,1
+CUST-020,Sterling Logistics,Technology,Enterprise,LATAM,Mexico,45,250000,Low,2023-09-30,1
+CUST-021,Apex Financial B,Retail & CPG,Enterprise,North America,United States,45,250000,Low,2023-11-08,1
+CUST-022,Vertex Systems B,Technology,Enterprise,EMEA,United Kingdom,45,250000,Low,2021-05-25,1
+CUST-023,Summit Industries B,Financial Services,Enterprise,APAC,India,45,250000,Elevated,2022-04-27,1
+CUST-024,Horizon Logistics B,Healthcare,Enterprise,LATAM,Brazil,45,250000,Moderate,2023-09-05,1
+CUST-025,Meridian Financial B,Manufacturing,Enterprise,North America,United States,45,250000,Moderate,2023-12-06,1
+CUST-026,Cobalt Systems B,Financial Services,Enterprise,EMEA,United Kingdom,45,250000,Elevated,2022-06-18,1
+CUST-027,Stratos Industries B,Technology,Enterprise,APAC,Singapore,45,250000,Low,2024-01-08,1
+CUST-028,Vanguard Logistics B,Healthcare,Enterprise,LATAM,Chile,45,250000,Moderate,2022-12-29,1
+CUST-029,Kestrel Financial B,Retail & CPG,Enterprise,North America,Canada,45,250000,Moderate,2023-06-13,1
+CUST-030,Atlas Systems B,Financial Services,Enterprise,EMEA,Germany,45,250000,Moderate,2023-03-26,1
+CUST-031,Solstice Industries B,Logistics & Supply,Enterprise,APAC,Japan,45,250000,Low,2024-07-06,1
+CUST-032,Nexus Logistics B,Logistics & Supply,Enterprise,LATAM,Mexico,45,250000,Moderate,2021-04-21,1
+CUST-033,Orion Financial B,Financial Services,Enterprise,North America,Canada,45,250000,Moderate,2023-04-20,1
+CUST-034,Vector Systems B,Financial Services,Enterprise,EMEA,Sweden,45,250000,Moderate,2021-11-18,1
+CUST-035,Helios Industries B,Financial Services,Enterprise,APAC,India,45,250000,Elevated,2022-02-28,1
+CUST-036,Aurora Logistics B,Manufacturing,Enterprise,LATAM,Mexico,45,250000,Low,2023-07-30,1
+CUST-037,Redwood Financial B,Financial Services,Enterprise,North America,Canada,45,250000,Low,2023-05-09,1
+CUST-038,Quantum Systems B,Retail & CPG,Enterprise,EMEA,Netherlands,45,250000,Low,2023-09-19,1
+CUST-039,Pinnacle Industries B,Healthcare,Enterprise,APAC,Singapore,45,250000,Moderate,2021-11-02,1
+CUST-040,Sterling Logistics B,Financial Services,Enterprise,LATAM,Chile,45,250000,Low,2022-12-20,1
+CUST-041,Apex Financial C,Manufacturing,Mid-Market,North America,Canada,30,120000,Moderate,2022-05-20,1
+CUST-042,Vertex Systems C,Healthcare,Mid-Market,EMEA,France,30,120000,Moderate,2022-11-20,1
+CUST-043,Summit Industries C,Financial Services,Mid-Market,APAC,Australia,30,120000,Moderate,2022-08-19,1
+CUST-044,Horizon Logistics C,Logistics & Supply,Mid-Market,LATAM,Colombia,30,120000,Moderate,2024-05-22,1
+CUST-045,Meridian Financial C,Financial Services,Mid-Market,North America,Canada,30,120000,Low,2021-05-22,1
+CUST-046,Cobalt Systems C,Logistics & Supply,Mid-Market,EMEA,Sweden,30,120000,Elevated,2024-04-08,1
+CUST-047,Stratos Industries C,Technology,Mid-Market,APAC,Singapore,30,120000,Moderate,2022-10-25,1
+CUST-048,Vanguard Logistics C,Technology,Mid-Market,LATAM,Chile,30,120000,Low,2022-10-03,1
+CUST-049,Kestrel Financial C,Financial Services,Mid-Market,North America,United States,30,120000,Moderate,2022-09-04,1
+CUST-050,Atlas Systems C,Manufacturing,Mid-Market,EMEA,Netherlands,30,120000,Moderate,2024-04-16,1
+CUST-051,Solstice Industries C,Healthcare,Mid-Market,APAC,Japan,30,120000,Moderate,2024-08-22,1
+CUST-052,Nexus Logistics C,Financial Services,Mid-Market,LATAM,Colombia,30,120000,Low,2021-11-29,1
+CUST-053,Orion Financial C,Manufacturing,Mid-Market,North America,United States,30,120000,Moderate,2023-08-23,1
+CUST-054,Vector Systems C,Logistics & Supply,Mid-Market,EMEA,France,30,120000,Moderate,2021-11-27,1
+CUST-055,Helios Industries C,Manufacturing,Mid-Market,APAC,Japan,30,120000,Moderate,2022-04-08,1
+CUST-056,Aurora Logistics C,Logistics & Supply,Mid-Market,LATAM,Colombia,30,120000,Elevated,2021-03-04,1
+CUST-057,Redwood Financial C,Technology,Mid-Market,North America,United States,30,120000,Moderate,2021-10-12,1
+CUST-058,Quantum Systems C,Healthcare,Mid-Market,EMEA,Germany,30,120000,Elevated,2024-08-02,1
+CUST-059,Pinnacle Industries C,Retail & CPG,Mid-Market,APAC,India,30,120000,Moderate,2023-06-21,1
+CUST-060,Sterling Logistics C,Manufacturing,Mid-Market,LATAM,Colombia,30,120000,Elevated,2021-08-17,1

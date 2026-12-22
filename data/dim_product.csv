@@ -1,0 +1,25 @@
+product_id,product_name,product_line,category,list_price_usd,unit_cost_usd,max_approved_disc_pct,is_active
+PRD-001,Cloud ERP Core Suite,Software,Enterprise,18500,4200,0.12,1
+PRD-002,Cloud ERP Analytics Add-on,Software,Enterprise,7800,1400,0.15,1
+PRD-003,API Gateway Enterprise,Software,Platform,12400,2600,0.12,1
+PRD-004,Data Governance Shield,Software,Security,14200,3100,0.1,1
+PRD-005,AI Forecasting Engine,Software,Analytics,16000,3900,0.1,1
+PRD-006,Identity SSO Connector,Software,Security,6200,1200,0.15,1
+PRD-007,Realtime Stream Broker,Software,Platform,11500,2500,0.12,1
+PRD-008,Automated Audit Reporter,Software,Analytics,8900,1700,0.14,1
+PRD-009,Edge Telemetry Appliance,Hardware,Infrastructure,9600,5800,0.08,1
+PRD-010,Rack Storage Node 64TB,Hardware,Infrastructure,13800,8900,0.07,1
+PRD-011,High-Availability Firewall,Hardware,Security,10500,6200,0.08,1
+PRD-012,Redundant Switch Module,Hardware,Infrastructure,5400,3300,0.09,1
+PRD-013,Branch Gateway Kit,Hardware,Infrastructure,4100,2450,0.1,1
+PRD-014,Biometric Access Terminal,Hardware,Security,3200,1900,0.1,1
+PRD-015,Implementation Package L,Services,Professional Services,22000,12500,0.12,1
+PRD-016,Implementation Package M,Services,Professional Services,14500,8200,0.12,1
+PRD-017,Migration Accelerator,Services,Professional Services,16800,9600,0.1,1
+PRD-018,Executive BI Workshop,Services,Training,6800,2900,0.15,1
+PRD-019,24x7 Premier SLA Support,Services,Support,9200,3100,0.08,1
+PRD-020,Standard SLA Support,Services,Support,4600,1400,0.1,1
+PRD-021,Security Pen-Test Bundle,Services,Security,11200,6100,0.09,1
+PRD-022,Custom Connector Build,Services,Professional Services,8400,4700,0.12,1
+PRD-023,Disaster Recovery Setup,Services,Infrastructure,13400,7200,0.09,1
+PRD-024,Annual Compliance Review,Services,Training,7500,3200,0.12,1

@@ -1,0 +1,17 @@
+sales_rep_id,sales_rep_name,region,manager_name,annual_quota_usd,hire_date,is_active
+REP-001,Jordan Vance,North America,Marcus Chen,1850000,2024-01-14,1
+REP-002,Maya Patel,North America,Marcus Chen,1850000,2022-09-30,1
+REP-003,Liam OConnor,North America,Marcus Chen,1850000,2022-11-26,1
+REP-004,Hannah Brooks,North America,Marcus Chen,1850000,2021-07-08,1
+REP-005,Jonas Weber,EMEA,Sofia Lindqvist,1450000,2021-01-25,1
+REP-006,Claire Dubois,EMEA,Sofia Lindqvist,1450000,2021-02-11,1
+REP-007,Tariq Al-Mansoor,EMEA,Sofia Lindqvist,1450000,2021-05-31,1
+REP-008,Amara Okafor,EMEA,Sofia Lindqvist,1450000,2022-07-20,1
+REP-009,Rohan Kapoor,APAC,Priya Nair,1200000,2022-07-29,1
+REP-010,Mei-Ling Zhou,APAC,Priya Nair,1200000,2021-06-02,1
+REP-011,Kenji Takahashi,APAC,Priya Nair,1200000,2021-04-04,1
+REP-012,Ananya Rao,APAC,Priya Nair,1200000,2021-07-09,1
+REP-013,Mateo Silva,LATAM,Carlos Mendez,900000,2021-06-29,1
+REP-014,Lucia Fernandez,LATAM,Carlos Mendez,900000,2023-12-25,1
+REP-015,Diego Morales,LATAM,Carlos Mendez,900000,2022-02-01,1
+REP-016,Camila Rocha,LATAM,Carlos Mendez,900000,2022-09-16,1
